@@ -1,0 +1,10 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; background: #f4f6fb; color: #1d2433; }
+.topbar { display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 32px; background: #1d2433; color: #fff; }
+.topbar h1 span { color: #4f8cff; }
+main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+.controls { display: flex; gap: 12px; margin-bottom: 20px; }
+.controls input, .controls select { padding: 10px; border: 1px solid #ccd3e0; border-radius: 8px; }
+.controls input { flex: 1; }
+footer { text-align: center; padding: 24px; color: #6b7385; }

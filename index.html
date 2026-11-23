@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BidRadar</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Bid<span>Radar</span></h1>
+    <div class="watch-count">Watching: <strong id="watch-count">0</strong></div>
+  </header>
+
+  <main>
+    <section class="controls">
+      <input id="search" type="search" placeholder="Search auctions..." />
+      <select id="category">
+        <option value="All">All categories</option>
+        <option>Electronics</option>
+        <option>Vehicles</option>
+        <option>Furniture</option>
+        <option>Collectibles</option>
+      </select>
+    </section>
+    <section id="listings" class="grid"></section>
+  </main>
+
+  <footer>&copy; <span id="year"></span> BidRadar Team</footer>
+  <script src="js/app.js"></script>
+</body>
+</html>
