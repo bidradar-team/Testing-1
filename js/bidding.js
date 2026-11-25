@@ -16,4 +16,21 @@ function validateBid(auction, amount) {
   return { ok: true };
 }
 
-if (typeof module !== "undefined") module.exports = { validateBid, minIncrement };
+function placeBid(auction, amount) {
+  const result = validateBid(auction, amount);
+  if (!result.ok) return result;
+  auction.currentBid = amount;
+  auction.bidCount += 1;
+  return { ok: true };
+}
+
+function openBidDialog(auction, onDone) {
+  const min = auction.currentBid + minIncrement(auction.currentBid);
+  const input = prompt(`Bid on "${auction.title}"\nMinimum: Rs. ${min}`, min);
+  if (input === null) return;
+  const result = placeBid(auction, Number(input));
+  alert(result.ok ? "Bid placed!" : result.error);
+  if (result.ok && onDone) onDone();
+}
+
+if (typeof module !== "undefined") module.exports = { validateBid, minIncrement, placeBid };
