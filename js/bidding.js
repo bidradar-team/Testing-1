@@ -5,7 +5,14 @@ function minIncrement(current) {
   return 1000;
 }
 
-function validateBid(auction, amount) {
+function isEnded(auction, now = new Date()) {
+  return new Date(auction.endsAt) <= now;
+}
+
+function validateBid(auction, amount, now = new Date()) {
+  if (isEnded(auction, now)) {
+    return { ok: false, error: "This auction has ended" };
+  }
   if (typeof amount !== "number" || isNaN(amount)) {
     return { ok: false, error: "Enter a valid amount" };
   }
@@ -25,6 +32,10 @@ function placeBid(auction, amount) {
 }
 
 function openBidDialog(auction, onDone) {
+  if (isEnded(auction)) {
+    alert("This auction has ended");
+    return;
+  }
   const min = auction.currentBid + minIncrement(auction.currentBid);
   const input = prompt(`Bid on "${auction.title}"\nMinimum: Rs. ${min}`, min);
   if (input === null) return;
@@ -33,4 +44,4 @@ function openBidDialog(auction, onDone) {
   if (result.ok && onDone) onDone();
 }
 
-if (typeof module !== "undefined") module.exports = { validateBid, minIncrement, placeBid };
+if (typeof module !== "undefined") module.exports = { validateBid, minIncrement, placeBid, isEnded };
